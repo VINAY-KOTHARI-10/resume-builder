@@ -14,6 +14,7 @@ import {
   themeFontsReadOnly,
   resumeTemplates,
   TEMPLATE_STORAGE_KEY,
+  type TemplateLayout,
 } from '../config/theme-config';
 
 interface ResumeThemeContextType {
@@ -21,6 +22,8 @@ interface ResumeThemeContextType {
   changeThemeColor: (colorKey: ThemeColorKeys) => void;
   font: ThemeFontValues;
   changeThemeFont: (fontKey: ThemeFontKeys) => void;
+  layout: TemplateLayout;
+  changeTemplate: (templateId: string) => void;
 }
 
 export const ResumeThemeContext = createContext<ResumeThemeContextType>({
@@ -28,6 +31,8 @@ export const ResumeThemeContext = createContext<ResumeThemeContextType>({
   changeThemeColor: (_colorKey: ThemeColorKeys) => {},
   font: themeFontsReadOnly.timesNewRoman,
   changeThemeFont: (_fontKey: ThemeFontKeys) => {},
+  layout: 'classic',
+  changeTemplate: (_templateId: string) => {},
 });
 
 export const ResumeThemeProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -40,6 +45,21 @@ export const ResumeThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     themeFontsReadOnly.timesNewRoman,
   );
 
+  const [layout, updateLayout] = useState<TemplateLayout>('classic');
+
+  const changeTemplate = (templateId: string) => {
+    const t = resumeTemplates.find((x) => x.id === templateId);
+    if (!t) return;
+    updateThemeColor(themeColorsReadOnly[t.color]);
+    updateThemeFont(themeFontsReadOnly[t.font]);
+    updateLayout(t.layout);
+    try {
+      window.localStorage.setItem(TEMPLATE_STORAGE_KEY, t.id);
+    } catch {
+      // localStorage unavailable
+    }
+  };
+
   // Apply the template chosen in the gallery (if any).
   useEffect(() => {
     try {
@@ -48,6 +68,7 @@ export const ResumeThemeProvider: React.FC<{ children: React.ReactNode }> = ({
       if (t) {
         updateThemeColor(themeColorsReadOnly[t.color]);
         updateThemeFont(themeFontsReadOnly[t.font]);
+        updateLayout(t.layout);
       }
     } catch {
       // localStorage unavailable
@@ -64,7 +85,14 @@ export const ResumeThemeProvider: React.FC<{ children: React.ReactNode }> = ({
 
   return (
     <ResumeThemeContext.Provider
-      value={{ color, changeThemeColor, font, changeThemeFont }}
+      value={{
+        color,
+        changeThemeColor,
+        font,
+        changeThemeFont,
+        layout,
+        changeTemplate,
+      }}
     >
       {children}
     </ResumeThemeContext.Provider>

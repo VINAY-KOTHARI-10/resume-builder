@@ -21,22 +21,25 @@ export const themeFonts = {
 export const themeFontsReadOnly = Object.freeze(themeFonts);
 
 // Template presets: each template is a colour + font combination.
+export type TemplateLayout = 'classic' | 'modern' | 'minimal';
+
 export interface ResumeTemplate {
   id: string;
   name: string;
   description: string;
   color: keyof typeof themeColors;
   font: keyof typeof themeFonts;
+  layout: TemplateLayout;
   premium: boolean;
 }
 
 export const resumeTemplates: ReadonlyArray<ResumeTemplate> = [
-  { id: 'classic', name: 'Classic', description: 'Timeless black serif, ATS-safe.', color: 'black', font: 'timesNewRoman', premium: false },
-  { id: 'modern', name: 'Modern', description: 'Clean sans-serif with navy accents.', color: 'darkBlue', font: 'inter', premium: false },
-  { id: 'elegant', name: 'Elegant', description: 'Refined Cormorant Garamond lettering.', color: 'black', font: 'cormorantGaramond', premium: false },
-  { id: 'executive', name: 'Executive', description: 'Confident forest green serif.', color: 'darkGreen', font: 'timesNewRoman', premium: true },
-  { id: 'creative', name: 'Creative', description: 'Bold crimson with modern type.', color: 'darkRed', font: 'inter', premium: true },
-  { id: 'vibrant', name: 'Vibrant', description: 'Warm orange accents, elegant serif.', color: 'orange', font: 'cormorantGaramond', premium: true },
+  { id: 'classic', name: 'Classic', description: 'Timeless black serif, ATS-safe.', color: 'black', font: 'timesNewRoman', layout: 'classic', premium: false },
+  { id: 'modern', name: 'Modern', description: 'Clean sans-serif with navy accents.', color: 'darkBlue', font: 'inter', layout: 'modern', premium: false },
+  { id: 'elegant', name: 'Elegant', description: 'Refined Cormorant Garamond lettering.', color: 'black', font: 'cormorantGaramond', layout: 'minimal', premium: false },
+  { id: 'executive', name: 'Executive', description: 'Confident forest green serif.', color: 'darkGreen', font: 'timesNewRoman', layout: 'classic', premium: true },
+  { id: 'creative', name: 'Creative', description: 'Bold crimson with modern type.', color: 'darkRed', font: 'inter', layout: 'modern', premium: true },
+  { id: 'vibrant', name: 'Vibrant', description: 'Warm orange accents, elegant serif.', color: 'orange', font: 'cormorantGaramond', layout: 'minimal', premium: true },
 ];
 
 export const TEMPLATE_STORAGE_KEY = 'resumeBuilder.template';

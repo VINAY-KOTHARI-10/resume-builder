@@ -40,8 +40,8 @@ const SidePanelButton: React.FC<{
     onClick={onClick}
     className={`flex w-full flex-col items-center gap-1.5 rounded-lg px-2 py-3 text-xs font-medium transition ${
       isActive
-        ? 'bg-blue-600 text-white shadow-lg'
-        : 'text-gray-500 hover:bg-blue-50 hover:text-blue-600'
+        ? 'glass-btn'
+        : 'text-gray-600 hover:bg-white/60 hover:text-indigo-600'
     }`}
   >
     <span className="flex h-8 w-8 items-center justify-center rounded-full text-lg">
@@ -89,7 +89,7 @@ export const ResumeBuilder: React.FC = () => {
       <div className="flex flex-row w-full h-screen">
         {/* Left Column - Side Panel with Controls */}
         <aside
-          className={`${panelWidthClassName} transition-all duration-300 ease-in-out flex flex-row bg-white border-r border-gray-200 shadow-sm`}
+          className={`${panelWidthClassName} transition-all duration-300 ease-in-out flex flex-row glass-strong border-r border-white/60`}
         >
           <div className="flex w-[100px] flex-col gap-2 py-5">
             <SidePanelButton
@@ -114,7 +114,7 @@ export const ResumeBuilder: React.FC = () => {
         </aside>
 
         {/* Right Column - Resume Preview */}
-        <div className="flex-1 min-h-screen overflow-auto scrollbar-hide py-2 flex items-start justify-center transition-all duration-300 bg-gray-200">
+        <div className="flex-1 min-h-screen overflow-auto scrollbar-hide py-2 flex items-start justify-center transition-all duration-300 bg-transparent">
           <Resume />
         </div>
       </div>

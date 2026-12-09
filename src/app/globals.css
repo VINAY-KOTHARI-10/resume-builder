@@ -114,3 +114,28 @@ body {
 .glass-btn-ghost:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.8);
 }
+
+/* ---------- Resume template layouts (preview) ---------- */
+[data-layout='modern'] .resume-title,
+[data-layout='minimal'] .resume-title {
+  text-align: left;
+}
+[data-layout='modern'] .resume-social,
+[data-layout='minimal'] .resume-social {
+  justify-content: flex-start;
+  gap: 1rem;
+}
+[data-layout='modern'] h2,
+[data-layout='minimal'] h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+[data-layout='modern'] hr {
+  border-top-width: 2px;
+}
+[data-layout='minimal'] hr {
+  display: none;
+}
+[data-layout='minimal'] h2 {
+  margin-top: 0.4rem;
+}

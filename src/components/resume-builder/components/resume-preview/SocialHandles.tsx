@@ -9,7 +9,7 @@ import type { SocialHandle } from '../../types/resume-data';
 export const SocialHandles: React.FC = () => {
   const socialHandles = useResumeStore((s) => s.socialHandles);
   return (
-    <div className="flex flex-row items-center justify-around">
+    <div className="resume-social flex flex-row items-center justify-around">
       {socialHandles.map((socialHandle, index) => (
         <SocialHandle
           key={`socialHandle_${index}`}

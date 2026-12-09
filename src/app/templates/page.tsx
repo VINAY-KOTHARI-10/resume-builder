@@ -34,8 +34,8 @@ export default function TemplatesPage() {
     <div className="mx-auto max-w-6xl px-6 py-12">
       <h1 className="mb-2 text-center text-4xl font-bold">Template gallery</h1>
       <p className="mb-10 text-center text-gray-600">
-        Pick a style, then keep editing in the builder. Premium templates unlock
-        with a subscription.
+        Three layouts (Classic, Modern, Minimal) in different colours and fonts.
+        Premium templates unlock with a subscription.
       </p>
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {resumeTemplates.map((t) => {
@@ -48,17 +48,17 @@ export default function TemplatesPage() {
                 className="relative mb-4 h-64 overflow-hidden rounded-2xl bg-white p-5 shadow-inner"
                 style={{ fontFamily: `'${font}', serif` }}
               >
-                <p className="text-center text-sm font-bold uppercase" style={{ color }}>
+                <p className={`text-sm font-bold uppercase ${t.layout === 'classic' ? 'text-center' : 'text-left'}`} style={{ color }}>
                   Alex Morgan
                 </p>
-                <p className="mb-2 text-center text-[10px] text-gray-500">
+                <p className={`mb-2 text-[10px] text-gray-500 ${t.layout === 'classic' ? 'text-center' : 'text-left'}`}>
                   alex@email.com · linkedin.com/in/alex
                 </p>
-                <hr style={{ borderColor: color }} />
+                {t.layout !== 'minimal' ? <hr style={{ borderColor: color, borderTopWidth: t.layout === 'modern' ? 2 : 1 }} /> : null}
                 {['Experience', 'Education', 'Skills'].map((h) => (
                   <div key={h} className="mt-2">
-                    <p className="text-[11px] font-bold" style={{ color }}>{h}</p>
-                    <hr className="mb-1" style={{ borderColor: color }} />
+                    <p className={`text-[11px] font-bold ${t.layout !== 'classic' ? 'uppercase tracking-wider' : ''}`} style={{ color }}>{h}</p>
+                    {t.layout !== 'minimal' ? <hr className="mb-1" style={{ borderColor: color, borderTopWidth: t.layout === 'modern' ? 2 : 1 }} /> : <div className="mb-1" />}
                     <div className="h-1.5 w-11/12 rounded bg-gray-200" />
                     <div className="mt-1 h-1.5 w-9/12 rounded bg-gray-200" />
                   </div>

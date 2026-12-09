@@ -211,8 +211,8 @@ export const EditPanel: React.FC = () => {
   };
 
   return (
-    <div className="relative h-screen w-full overflow-y-auto rounded-md bg-white px-3 pb-2 scrollbar-hide">
-      <header className="sticky top-0 z-10 mb-4 flex items-center justify-between bg-white py-2">
+    <div className="relative h-screen w-full overflow-y-auto rounded-md bg-transparent px-3 pb-2 scrollbar-hide">
+      <header className="sticky top-0 z-10 mb-4 flex items-center justify-between glass rounded-xl px-3 py-2">
         <div className="flex items-center gap-2 text-gray-700">
           <p className="text-sm font-semibold uppercase tracking-wide">
             Edit Panel
@@ -222,7 +222,7 @@ export const EditPanel: React.FC = () => {
           type="button"
           onClick={handleSave}
           disabled={isSaving}
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300"
+          className="rounded-lg glass-btn px-4 py-2 text-sm font-semibold"
         >
           {isSaving ? 'Saving...' : 'Save'}
         </button>

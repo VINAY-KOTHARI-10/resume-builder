@@ -25,7 +25,7 @@ export const DownloadButton: React.FC = () => {
     skills: useResumeStore((s) => s.skills),
     achievements: useResumeStore((s) => s.achievements),
   };
-  const { color, font } = useResumeTheme();
+  const { color, font, layout } = useResumeTheme();
   const { sectionsOrder } = useLayout();
 
   const handleDownload = async () => {
@@ -44,6 +44,7 @@ export const DownloadButton: React.FC = () => {
         sectionsOrder,
         color,
         font,
+        layout,
       });
 
       setState('success');
@@ -104,7 +105,7 @@ export const DownloadButton: React.FC = () => {
         fixed bottom-8 right-8 
         flex items-center gap-2 
         px-6 py-3 
-        bg-blue-600 hover:bg-blue-700 
+        glass-btn 
         text-white 
         rounded-full 
         shadow-lg hover:shadow-xl 

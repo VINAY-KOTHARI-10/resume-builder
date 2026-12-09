@@ -11,6 +11,7 @@ import type {
   WorkExperience,
 } from '../../types/resume-data';
 import type { ThemeColorValues, ThemeFontValues } from '../../types/theme';
+import type { TemplateLayout } from '../../config/theme-config';
 import { usePDFStyles } from '../../utils/pdfTheme';
 import { SectionNameMapping } from '../../config/section-name-config';
 import { calculateContentMetrics } from '../../utils/calculateContentDensity';
@@ -41,6 +42,7 @@ interface PDFResumeProps {
   sectionsOrder: ActiveSectionName[];
   color: ThemeColorValues;
   font: ThemeFontValues;
+  layout?: TemplateLayout;
 }
 
 export const PDFResume: React.FC<PDFResumeProps> = ({
@@ -55,6 +57,7 @@ export const PDFResume: React.FC<PDFResumeProps> = ({
   sectionsOrder,
   color,
   font,
+  layout = 'classic',
 }) => {
   // Calculate content metrics and determine scale factor for adaptive font sizing
   const contentMetrics = calculateContentMetrics({
@@ -70,7 +73,7 @@ export const PDFResume: React.FC<PDFResumeProps> = ({
   });
   const scaleFactor = calculateFontScaleFactor(contentMetrics.estimatedHeight);
 
-  const styles = usePDFStyles(color, font, scaleFactor);
+  const styles = usePDFStyles(color, font, scaleFactor, layout);
 
   const renderPDFSection = (sectionName: ActiveSectionName) => {
     switch (sectionName) {

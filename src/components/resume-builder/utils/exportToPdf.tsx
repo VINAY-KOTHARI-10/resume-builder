@@ -11,6 +11,7 @@ import type {
   WorkExperience,
 } from '../types/resume-data';
 import type { ThemeColorValues, ThemeFontValues } from '../types/theme';
+import type { TemplateLayout } from '../config/theme-config';
 
 // Import to register fonts
 import './pdfFonts';
@@ -27,6 +28,7 @@ interface ExportResumeData {
   sectionsOrder: ActiveSectionName[];
   color: ThemeColorValues;
   font: ThemeFontValues;
+  layout?: TemplateLayout;
 }
 
 /**
@@ -61,6 +63,7 @@ export const exportResumeToPdf = async (
         sectionsOrder={data.sectionsOrder}
         color={data.color}
         font={data.font}
+        layout={data.layout}
       />,
     ).toBlob();
 

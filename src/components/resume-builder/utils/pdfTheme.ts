@@ -1,5 +1,6 @@
 import { StyleSheet } from '@react-pdf/renderer';
 import type { ThemeColorValues, ThemeFontValues } from '../types/theme';
+import type { TemplateLayout } from '../config/theme-config';
 
 /**
  * Get PDF styles based on theme (color and font) with adaptive font sizing
@@ -8,7 +9,9 @@ export const usePDFStyles = (
   color: ThemeColorValues,
   font: ThemeFontValues,
   scaleFactor: number = 1.0,
+  layout: TemplateLayout = 'classic',
 ) => {
+  const isClassic = layout === 'classic';
   const fontFamily =
     font === 'Cormorant Garamond'
       ? 'Cormorant Garamond'
@@ -44,6 +47,8 @@ export const usePDFStyles = (
       fontWeight: 700,
       color,
       marginBottom: 2,
+      ...(layout !== 'classic' ? { textTransform: 'uppercase' as const } : {}),
+      ...(layout === 'minimal' ? { marginTop: 3 } : {}),
     },
     text: {
       fontSize: textSize,
@@ -52,13 +57,13 @@ export const usePDFStyles = (
     title: {
       fontSize: titleSize,
       fontWeight: 700,
-      textAlign: 'center',
+      textAlign: isClassic ? 'center' : 'left',
       marginBottom: 2,
       color,
     },
     subtitle: {
       fontSize: textSize,
-      textAlign: 'center',
+      textAlign: isClassic ? 'center' : 'left',
       marginBottom: 2,
     },
     link: {
@@ -67,7 +72,10 @@ export const usePDFStyles = (
       fontSize: textSize,
     },
     horizontalRule: {
-      borderBottom: `1px solid ${color}`,
+      borderBottom:
+        layout === 'minimal'
+          ? '0px solid transparent'
+          : `${layout === 'modern' ? 2 : 1}px solid ${color}`,
       marginTop: 0,
       marginBottom: 2,
     },

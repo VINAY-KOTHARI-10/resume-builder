@@ -9,6 +9,7 @@ import type { ThemeColorKeys, ThemeFontKeys } from '../../types/theme';
 
 // CONFIGS
 import {
+  resumeTemplates,
   themeColorsReadOnly,
   themeFontsReadOnly,
 } from '../../config/theme-config';
@@ -20,12 +21,33 @@ import {
  * This React component supplies application with a small navbar containing color pallet and font options.
  */
 export const ThemeChangingNavbar: React.FC = () => {
-  const { color, changeThemeColor, font, changeThemeFont } = useResumeTheme();
+  const { color, changeThemeColor, font, changeThemeFont, changeTemplate } =
+    useResumeTheme();
   const { isPremium } = useSubscription();
   const FREE_COLORS = ['black', 'darkBlue'];
 
   return (
     <div className={'flex flex-col gap-3'}>
+      {/* Template Selection */}
+      <div className={'flex flex-wrap gap-2'}>
+        {resumeTemplates.map((t) => {
+          const locked = t.premium && !isPremium;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              disabled={locked}
+              title={locked ? 'Premium template' : t.description}
+              onClick={() => changeTemplate(t.id)}
+              className="rounded-md px-3 py-2 text-sm glass-btn-ghost disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {t.name}
+              {locked ? ' 🔒' : ''}
+            </button>
+          );
+        })}
+      </div>
+
       {/* Font Selection */}
       <div className={'flex flex-wrap gap-2'}>
         {Object.entries(themeFontsReadOnly).map(([fontKey, fontName]) => (
@@ -33,8 +55,8 @@ export const ThemeChangingNavbar: React.FC = () => {
             key={`${fontKey}_${fontName}`}
             className={`flex-none whitespace-nowrap px-3 py-2 rounded-md cursor-pointer transition-all duration-300 ease-in-out hover:shadow-md ${
               font === fontName
-                ? 'bg-blue-500 text-white'
-                : 'bg-gray-100 text-gray-700'
+                ? 'glass-btn'
+                : 'glass-btn-ghost'
             }`}
             onClick={() => changeThemeFont(fontKey as ThemeFontKeys)}
           >

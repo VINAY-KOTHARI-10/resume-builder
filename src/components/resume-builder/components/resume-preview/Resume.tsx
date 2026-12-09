@@ -73,7 +73,7 @@ const renderSection = (sectionName: ActiveSectionName) => {
 
 export const Resume = () => {
   const { sectionsOrder, updateSectionsOrder } = useLayout();
-  const { font } = useResumeTheme();
+  const { font, layout } = useResumeTheme();
 
   // Use custom hook for font styling
   const { className: fontClassName, style: fontStyle } = useResumeFontStyles({
@@ -90,6 +90,7 @@ export const Resume = () => {
 
   return (
     <div
+      data-layout={layout}
       className={`${fontClassName} shadow-lg bg-white p-4 flex flex-col`}
       style={{
         ...fontStyle,
