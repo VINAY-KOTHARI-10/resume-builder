@@ -1,0 +1,9 @@
+.next
+/node_modules
+/.vscode
+.prettierrc
+*.tsbuildinfo
+.env*
+*.db
+*.sqlite
+*.sqlite3
