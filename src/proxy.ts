@@ -22,5 +22,10 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/resume-builder/:path*'],
+  matcher: [
+    '/resume-builder/:path*',
+    '/dashboard/:path*',
+    '/checkout/:path*',
+    '/analyzer/:path*',
+  ],
 };

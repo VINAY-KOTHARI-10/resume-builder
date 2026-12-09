@@ -24,9 +24,18 @@ export async function POST(req: NextRequest) {
 
     // Check usage limit (resets after 24h)
     const currentUsage = await dbOperations.getAISuggestionUsage(userId);
-    if (currentUsage >= dbOperations.maxAISuggestionUsage) {
+    const subscription = await dbOperations.getSubscription(userId);
+    const maxUsage =
+      subscription.plan === 'premium'
+        ? dbOperations.maxPremiumAISuggestionUsage
+        : dbOperations.maxAISuggestionUsage;
+    if (currentUsage >= maxUsage) {
       return createErrorResponse(
-        'You have reached the maximum number of AI suggestions allowed (10 per 24 hours). Please try again later.',
+        `You have reached the maximum number of AI suggestions allowed (${maxUsage} per 24 hours). ${
+          subscription.plan === 'premium'
+            ? 'Please try again later.'
+            : 'Upgrade to Premium for more.'
+        }`,
         429,
       );
     }
@@ -95,11 +104,15 @@ export async function GET(req: NextRequest) {
     const { userId } = session;
 
     const usageCount = await dbOperations.getAISuggestionUsage(userId);
+    const subscription = await dbOperations.getSubscription(userId);
 
     return NextResponse.json(
       {
         usageCount,
-        maxUsage: dbOperations.maxAISuggestionUsage,
+        maxUsage:
+          subscription.plan === 'premium'
+            ? dbOperations.maxPremiumAISuggestionUsage
+            : dbOperations.maxAISuggestionUsage,
       },
       { status: 200 },
     );

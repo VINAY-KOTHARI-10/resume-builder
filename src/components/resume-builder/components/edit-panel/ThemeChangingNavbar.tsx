@@ -2,6 +2,7 @@ import React from 'react';
 
 // HOOKS
 import { useResumeTheme } from '../../context/ResumeThemeContext';
+import { useSubscription } from '@resume-builder/hooks/useSubscription';
 
 // TYPES
 import type { ThemeColorKeys, ThemeFontKeys } from '../../types/theme';
@@ -20,6 +21,8 @@ import {
  */
 export const ThemeChangingNavbar: React.FC = () => {
   const { color, changeThemeColor, font, changeThemeFont } = useResumeTheme();
+  const { isPremium } = useSubscription();
+  const FREE_COLORS = ['black', 'darkBlue'];
 
   return (
     <div className={'flex flex-col gap-3'}>
@@ -41,16 +44,24 @@ export const ThemeChangingNavbar: React.FC = () => {
       </div>
 
       {/* Color Selection */}
-      {/* <div className={'flex gap-2'}>
+      <div className={'flex gap-2'}>
         {Object.entries(themeColorsReadOnly).map(([colorName, colorCode]) => (
           <div
             key={`${colorName}_${colorCode}`}
-            className={`w-5 h-5 rounded-full cursor-pointer transition-shadow duration-300 ease-in-out hover:shadow-lg transition-colors duration-300 ease-in-out ${color === colorCode ? 'border-2 border-blue-500 shadow-md' : 'border border-gray-300'}`}
+            title={
+              !isPremium && !FREE_COLORS.includes(colorName)
+                ? 'Premium colour'
+                : colorName
+            }
+            className={`w-5 h-5 rounded-full ${!isPremium && !FREE_COLORS.includes(colorName) ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'} transition-shadow duration-300 ease-in-out hover:shadow-lg transition-colors duration-300 ease-in-out ${color === colorCode ? 'border-2 border-blue-500 shadow-md' : 'border border-gray-300'}`}
             style={{ backgroundColor: colorCode }}
-            onClick={() => changeThemeColor(colorName as ThemeColorKeys)}
+            onClick={() => {
+              if (!isPremium && !FREE_COLORS.includes(colorName)) return;
+              changeThemeColor(colorName as ThemeColorKeys);
+            }}
           />
         ))}
-      </div> */}
+      </div>
     </div>
   );
 };

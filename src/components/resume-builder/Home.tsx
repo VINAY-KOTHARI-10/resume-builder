@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
-import { FaUpload, FaGripVertical, FaHistory, FaGithub } from 'react-icons/fa';
+import { FaUpload, FaGripVertical, FaHistory } from 'react-icons/fa';
 import { HiSparkles } from 'react-icons/hi2';
 
 import { useResumeStore } from '@resume-builder/components/resume-builder/store/resumeStore';
@@ -278,13 +278,13 @@ const Home: React.FC = () => {
   return (
     <>
       <div className="max-w-xl mx-auto p-8">
-        <h1 className="text-center text-4xl font-bold mb-2">Resume Builder</h1>
+        <h1 className="text-center text-4xl font-bold mb-2">AI Resume Builder</h1>
         <p className="text-center text-gray-600 mb-10">
           Build a standout resume in minutes by uploading your latest CV PDF or
           your LinkedIn profile.
         </p>
         <div className="flex flex-col sm:flex-row gap-10 justify-center mb-10">
-          <div className="flex-1 min-w-[300px] md:min-w-[340px] max-w-lg bg-gray-100 rounded-lg p-6 shadow-sm">
+          <div className="flex-1 min-w-[300px] md:min-w-[340px] max-w-lg glass rounded-2xl p-6">
             <h2 className="text-lg mb-4">
               Upload your Resume or LinkedIn Profile PDF:
             </h2>
@@ -313,7 +313,7 @@ const Home: React.FC = () => {
         <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
           <button
             onClick={handleCreateResume}
-            className="flex-1 py-4 bg-blue-600 text-white text-lg font-semibold rounded-lg shadow-md hover:bg-blue-700 transition disabled:opacity-60 flex justify-center items-center gap-3"
+            className="flex-1 py-4 glass-btn text-lg font-semibold rounded-xl disabled:opacity-60 flex justify-center items-center gap-3"
             disabled={isButtonDisabled}
           >
             {isCreating ? (
@@ -328,7 +328,7 @@ const Home: React.FC = () => {
           {showContinueButton ? (
             <button
               onClick={handleContinueExisting}
-              className="flex-1 py-4 bg-gray-200 text-gray-800 text-lg font-semibold rounded-lg shadow-md hover:bg-gray-300 transition"
+              className="flex-1 py-4 glass-btn-ghost text-lg font-semibold rounded-xl"
             >
               Continue Existing
             </button>
@@ -351,7 +351,7 @@ const Home: React.FC = () => {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Feature 1: Upload Resume/LinkedIn PDF */}
-          <div className="flex flex-col items-center text-center">
+          <div className="flex flex-col items-center text-center glass rounded-2xl p-6">
             <div className="mb-4 text-blue-600">
               <FaUpload size={48} />
             </div>
@@ -364,7 +364,7 @@ const Home: React.FC = () => {
           </div>
 
           {/* Feature 2: Drag and Drop Sections */}
-          <div className="flex flex-col items-center text-center">
+          <div className="flex flex-col items-center text-center glass rounded-2xl p-6">
             <div className="mb-4 text-blue-600">
               <FaGripVertical size={48} />
             </div>
@@ -377,7 +377,7 @@ const Home: React.FC = () => {
           </div>
 
           {/* Feature 3: AI Suggestions */}
-          <div className="flex flex-col items-center text-center">
+          <div className="flex flex-col items-center text-center glass rounded-2xl p-6">
             <div className="mb-4 text-blue-600">
               <HiSparkles size={48} />
             </div>
@@ -390,7 +390,7 @@ const Home: React.FC = () => {
           </div>
 
           {/* Feature 4: History of Resumes */}
-          <div className="flex flex-col items-center text-center">
+          <div className="flex flex-col items-center text-center glass rounded-2xl p-6">
             <div className="mb-4 text-blue-600">
               <FaHistory size={48} />
             </div>
@@ -405,18 +405,9 @@ const Home: React.FC = () => {
       </div>
 
       {/* Footer */}
-      <footer className="max-w-xl mx-auto px-8 py-6 border-t border-gray-200">
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 text-sm text-gray-600">
-          <span>Made with ❤️ by Dhairya Varshney</span>
-          <a
-            href="https://github.com/dvbuiilds/resume-builder"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 hover:text-gray-900 transition-colors"
-            aria-label="GitHub Repository"
-          >
-            <FaGithub size={20} />
-          </a>
+      <footer className="max-w-xl mx-auto px-8 py-6 border-t border-white/40">
+        <div className="flex items-center justify-center text-sm text-gray-600">
+          <span>© {new Date().getFullYear()} AI Resume Builder</span>
         </div>
       </footer>
     </>

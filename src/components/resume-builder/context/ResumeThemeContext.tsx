@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 
 // TYPES
 import type {
@@ -12,6 +12,8 @@ import type {
 import {
   themeColorsReadOnly,
   themeFontsReadOnly,
+  resumeTemplates,
+  TEMPLATE_STORAGE_KEY,
 } from '../config/theme-config';
 
 interface ResumeThemeContextType {
@@ -37,6 +39,20 @@ export const ResumeThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   const [font, updateThemeFont] = useState<ThemeFontValues>(
     themeFontsReadOnly.timesNewRoman,
   );
+
+  // Apply the template chosen in the gallery (if any).
+  useEffect(() => {
+    try {
+      const id = window.localStorage.getItem(TEMPLATE_STORAGE_KEY);
+      const t = resumeTemplates.find((x) => x.id === id);
+      if (t) {
+        updateThemeColor(themeColorsReadOnly[t.color]);
+        updateThemeFont(themeFontsReadOnly[t.font]);
+      }
+    } catch {
+      // localStorage unavailable
+    }
+  }, []);
 
   const changeThemeColor = (colorKey: ThemeColorKeys) => {
     updateThemeColor(themeColorsReadOnly[colorKey]);

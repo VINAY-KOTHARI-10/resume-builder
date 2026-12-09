@@ -7,11 +7,11 @@ import { SessionProvider } from '@resume-builder/components/providers/SessionPro
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Resume Builder | Dhairya Varshney',
+  title: 'AI Resume Builder',
   description:
     'Generate, edit, and manage professional resumes with an AI-assisted builder and rich customization tools.',
   openGraph: {
-    title: 'Resume Builder | Dhairya Varshney',
+    title: 'AI Resume Builder',
     description:
       'Generate, edit, and manage professional resumes with an AI-assisted builder and rich customization tools.',
   },

@@ -8,6 +8,19 @@ const MAX_RESUMES_PER_USER = 4;
 const MAX_TRANSFORM_USAGE = 4;
 const MAX_AI_SUGGESTION_USAGE = 10;
 const AI_SUGGESTION_RESET_HOURS = 24;
+const PREMIUM_AI_SUGGESTION_USAGE = 100;
+const FREE_ANALYSIS_LIMIT = 3;
+const PREMIUM_PERIOD_MS = 30 * 24 * 60 * 60 * 1000;
+
+export type PlanId = 'free' | 'premium';
+
+export interface Subscription {
+  plan: PlanId;
+  status: 'active' | 'cancelled';
+  startedAt: number | null;
+  renewsAt: number | null;
+  cancelledAt: number | null;
+}
 
 function createDbClient(): Client {
   const tursoUrl = process.env.TURSO_DATABASE_URL?.trim();
@@ -56,6 +69,16 @@ const SCHEMA_SQL = `
     transformUsage INTEGER NOT NULL DEFAULT 0,
     FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE
   );
+
+  CREATE TABLE IF NOT EXISTS subscriptions (
+    userId TEXT PRIMARY KEY,
+    plan TEXT NOT NULL DEFAULT 'free',
+    status TEXT NOT NULL DEFAULT 'active',
+    startedAt INTEGER NOT NULL,
+    renewsAt INTEGER,
+    cancelledAt INTEGER,
+    FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE
+  );
 `;
 
 async function runMigrations(): Promise<void> {
@@ -83,6 +106,11 @@ async function runMigrations(): Promise<void> {
     if (!colNames.includes('aiSuggestionUsage')) {
       await client.execute(
         'ALTER TABLE user_usage ADD COLUMN aiSuggestionUsage INTEGER NOT NULL DEFAULT 0',
+      );
+    }
+    if (!colNames.includes('analysisUsage')) {
+      await client.execute(
+        'ALTER TABLE user_usage ADD COLUMN analysisUsage INTEGER NOT NULL DEFAULT 0',
       );
     }
     if (!colNames.includes('aiSuggestionLastReset')) {
@@ -437,6 +465,93 @@ export const dbOperations = {
   },
 
   maxAISuggestionUsage: MAX_AI_SUGGESTION_USAGE,
+
+  getSubscription: async (userId: string): Promise<Subscription> => {
+    await ensureInitialized();
+    const result = await client.execute({
+      sql: 'SELECT plan, status, startedAt, renewsAt, cancelledAt FROM subscriptions WHERE userId = ?',
+      args: [userId],
+    });
+    const row = result.rows[0];
+    const free: Subscription = {
+      plan: 'free',
+      status: 'active',
+      startedAt: null,
+      renewsAt: null,
+      cancelledAt: null,
+    };
+    if (!row) return free;
+    const renewsAt = row.renewsAt != null ? Number(row.renewsAt) : null;
+    // A cancelled plan stays premium until the paid period ends.
+    if (row.plan === 'premium' && renewsAt && renewsAt < Date.now()) {
+      return free;
+    }
+    return {
+      plan: row.plan === 'premium' ? 'premium' : 'free',
+      status: row.status === 'cancelled' ? 'cancelled' : 'active',
+      startedAt: row.startedAt != null ? Number(row.startedAt) : null,
+      renewsAt,
+      cancelledAt: row.cancelledAt != null ? Number(row.cancelledAt) : null,
+    };
+  },
+
+  /** Demo checkout: marks the user as subscribed to Premium (no real payment). */
+  subscribePremium: async (userId: string): Promise<Subscription> => {
+    await ensureInitialized();
+    const now = Date.now();
+    await client.execute({
+      sql: `
+        INSERT INTO subscriptions (userId, plan, status, startedAt, renewsAt, cancelledAt)
+        VALUES (?, 'premium', 'active', ?, ?, NULL)
+        ON CONFLICT(userId) DO UPDATE SET
+          plan = 'premium', status = 'active', startedAt = ?, renewsAt = ?, cancelledAt = NULL
+      `,
+      args: [userId, now, now + PREMIUM_PERIOD_MS, now, now + PREMIUM_PERIOD_MS],
+    });
+    return dbOperations.getSubscription(userId);
+  },
+
+  cancelSubscription: async (userId: string): Promise<Subscription> => {
+    await ensureInitialized();
+    await client.execute({
+      sql: "UPDATE subscriptions SET status = 'cancelled', cancelledAt = ? WHERE userId = ? AND plan = 'premium'",
+      args: [Date.now(), userId],
+    });
+    return dbOperations.getSubscription(userId);
+  },
+
+  getAnalysisUsage: async (userId: string): Promise<number> => {
+    await ensureInitialized();
+    const result = await client.execute({
+      sql: 'SELECT analysisUsage FROM user_usage WHERE userId = ?',
+      args: [userId],
+    });
+    const row = result.rows[0];
+    return row ? Number(row.analysisUsage ?? 0) : 0;
+  },
+
+  incrementAnalysisUsage: async (userId: string): Promise<void> => {
+    await ensureInitialized();
+    await client.execute({
+      sql: `
+        INSERT INTO user_usage (userId, analysisUsage) VALUES (?, 1)
+        ON CONFLICT(userId) DO UPDATE SET analysisUsage = analysisUsage + 1
+      `,
+      args: [userId],
+    });
+  },
+
+  getCountActiveResumes: async (userId: string): Promise<number> => {
+    await ensureInitialized();
+    const result = await client.execute({
+      sql: 'SELECT COUNT(*) AS n FROM user_resumes WHERE userId = ? AND (deletedAt IS NULL OR deletedAt = 0)',
+      args: [userId],
+    });
+    return Number(result.rows[0]?.n ?? 0);
+  },
+
+  maxFreeAnalysis: FREE_ANALYSIS_LIMIT,
+  maxPremiumAISuggestionUsage: PREMIUM_AI_SUGGESTION_USAGE,
 
   deleteUserResume: async (
     userId: string,

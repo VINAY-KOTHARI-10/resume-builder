@@ -1,6 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { FaUser } from 'react-icons/fa';
 import { useSession, signOut } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -42,7 +43,7 @@ export const Navbar = () => {
   };
 
   return (
-    <nav className="border-b border-gray-200 bg-white">
+    <nav className="glass-strong sticky top-0 z-40 border-b border-white/60">
       <div className="flex items-center justify-between gap-4 px-4 py-3">
         <button
           type="button"
@@ -56,7 +57,21 @@ export const Navbar = () => {
             Resume Builder
           </span>
         </button>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-1 sm:gap-3">
+          {[
+            ['/templates', 'Templates'],
+            ['/analyzer', 'Analyzer'],
+            ['/pricing', 'Pricing'],
+            ['/dashboard', 'Dashboard'],
+          ].map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              className="hidden rounded-lg px-3 py-2 text-sm font-medium text-gray-700 transition hover:bg-white/60 md:inline-block"
+            >
+              {label}
+            </Link>
+          ))}
           {status === 'loading' ? (
             <div className="text-sm text-gray-500">Loading...</div>
           ) : session ? (
@@ -84,7 +99,7 @@ export const Navbar = () => {
                 </svg>
               </button>
               {showUserMenu ? (
-                <div className="absolute right-0 mt-2 min-w-[16rem] max-w-sm rounded-md border border-gray-200 bg-white py-2 shadow-lg z-50">
+                <div className="absolute right-0 mt-2 min-w-[16rem] max-w-sm rounded-xl glass-strong py-2 z-50">
                   <div className="border-b border-gray-200 px-4 pb-2">
                     <p className="text-sm font-medium text-gray-900">
                       {session.user?.name || 'User'}
@@ -93,6 +108,12 @@ export const Navbar = () => {
                       {session.user?.email}
                     </p>
                   </div>
+                  <Link
+                    href="/dashboard"
+                    className="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-white/60"
+                  >
+                    Dashboard
+                  </Link>
                   <button
                     onClick={handleSignOut}
                     className="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100"
@@ -105,7 +126,7 @@ export const Navbar = () => {
           ) : (
             <button
               onClick={handleAuthClick}
-              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+              className="rounded-lg glass-btn px-4 py-2 text-sm font-semibold"
             >
               Login / Signup
             </button>
