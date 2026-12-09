@@ -1,4 +1,5 @@
 import Groq from 'groq-sdk';
+import { GROQ_MODEL } from './groq';
 
 export interface SkillsAnalysis {
   summary: string;
@@ -20,9 +21,10 @@ export async function analyzeSkillsWithGroq(
   jobDescription?: string,
 ): Promise<SkillsAnalysis> {
   const completion = await groq.chat.completions.create({
-    model: 'llama-3.1-8b-instant',
+    model: GROQ_MODEL,
+    reasoning_effort: 'low',
     temperature: 0.3,
-    max_completion_tokens: 900,
+    max_completion_tokens: 3000,
     stream: false,
     response_format: { type: 'json_object' },
     messages: [

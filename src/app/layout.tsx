@@ -2,16 +2,17 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@resume-builder/components/common/Navbar';
+import { SITE_NAME } from '@resume-builder/config/site';
 import { SessionProvider } from '@resume-builder/components/providers/SessionProvider';
 
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'AI Resume Builder',
+  title: SITE_NAME,
   description:
     'Generate, edit, and manage professional resumes with an AI-assisted builder and rich customization tools.',
   openGraph: {
-    title: 'AI Resume Builder',
+    title: SITE_NAME,
     description:
       'Generate, edit, and manage professional resumes with an AI-assisted builder and rich customization tools.',
   },

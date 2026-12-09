@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { FaUpload, FaGripVertical, FaHistory } from 'react-icons/fa';
 import { HiSparkles } from 'react-icons/hi2';
+import { SITE_NAME } from '@resume-builder/config/site';
 
 import { useResumeStore } from '@resume-builder/components/resume-builder/store/resumeStore';
 import { useUserResumeStore } from '@resume-builder/components/resume-builder/store/userResumeStore';
@@ -214,7 +215,11 @@ const Home: React.FC = () => {
       router.push('/resume-builder');
     } catch (err) {
       console.error('Failed to create resume:', err);
-      setError('Something went wrong while creating your resume.');
+      setError(
+        err instanceof Error && err.message
+          ? `Could not create your resume: ${err.message}`
+          : 'Something went wrong while creating your resume.',
+      );
     } finally {
       setIsCreating(false);
     }
@@ -277,14 +282,14 @@ const Home: React.FC = () => {
 
   return (
     <>
-      <div className="max-w-xl mx-auto p-8">
-        <h1 className="text-center text-4xl font-bold mb-2">AI Resume Builder</h1>
+      <div className="max-w-xl mx-auto p-4 sm:p-8">
+        <h1 className="text-center text-4xl font-bold mb-2">{SITE_NAME}</h1>
         <p className="text-center text-gray-600 mb-10">
           Build a standout resume in minutes by uploading your latest CV PDF or
           your LinkedIn profile.
         </p>
         <div className="flex flex-col sm:flex-row gap-10 justify-center mb-10">
-          <div className="flex-1 min-w-[300px] md:min-w-[340px] max-w-lg glass rounded-2xl p-6">
+          <div className="flex-1 min-w-0 sm:min-w-[300px] md:min-w-[340px] max-w-lg glass rounded-2xl p-6">
             <h2 className="text-lg mb-4">
               Upload your Resume or LinkedIn Profile PDF:
             </h2>
@@ -345,9 +350,9 @@ const Home: React.FC = () => {
       </div>
 
       {/* Features Section */}
-      <div className="max-w-6xl mx-auto mt-20 mb-16 px-8">
+      <div className="max-w-6xl mx-auto mt-12 sm:mt-20 mb-16 px-4 sm:px-8">
         <h2 className="text-3xl font-bold text-center mb-12">
-          Why Choose Our Resume Builder
+          Why Choose {SITE_NAME}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Feature 1: Upload Resume/LinkedIn PDF */}
@@ -407,7 +412,7 @@ const Home: React.FC = () => {
       {/* Footer */}
       <footer className="max-w-xl mx-auto px-8 py-6 border-t border-white/40">
         <div className="flex items-center justify-center text-sm text-gray-600">
-          <span>© {new Date().getFullYear()} AI Resume Builder</span>
+          <span>© {new Date().getFullYear()} {SITE_NAME}</span>
         </div>
       </footer>
     </>

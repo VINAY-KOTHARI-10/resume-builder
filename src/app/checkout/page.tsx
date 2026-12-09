@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { SITE_NAME } from '@resume-builder/config/site';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FaCheckCircle } from 'react-icons/fa';
@@ -62,7 +63,7 @@ export default function CheckoutPage() {
         <h1 className="mb-6 text-2xl font-bold">Checkout</h1>
         <div className="glass mb-6 rounded-2xl p-5">
           <div className="flex justify-between">
-            <span className="font-medium">AI Resume Builder Premium</span>
+            <span className="font-medium">{SITE_NAME} Premium</span>
             <span className="font-semibold">$9.00</span>
           </div>
           <p className="mt-1 text-sm text-gray-600">Billed monthly · cancel anytime</p>

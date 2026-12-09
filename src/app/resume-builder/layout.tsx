@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { SITE_NAME } from "@resume-builder/config/site";
 
 export const metadata: Metadata = {
-  title: "Resume Builder",
+  title: `Editor | ${SITE_NAME}`,
   description: "Build professional resume in one go <3",
 };
 

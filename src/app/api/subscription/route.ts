@@ -5,6 +5,7 @@ import { createErrorResponse } from '@resume-builder/lib/api-utils';
 
 const handleError = (err: unknown) => {
   if (err instanceof NextResponse) return err;
+  console.error('[api/subscription] failed:', err);
   return createErrorResponse(
     err instanceof Error ? err.message : 'Internal server error',
     500,

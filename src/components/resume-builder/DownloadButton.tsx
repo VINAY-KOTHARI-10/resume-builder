@@ -102,7 +102,7 @@ export const DownloadButton: React.FC = () => {
       onClick={handleDownload}
       disabled={state === 'loading'}
       className={`
-        fixed bottom-8 right-8 
+        fixed bottom-24 right-4 md:bottom-8 md:right-8 
         flex items-center gap-2 
         px-6 py-3 
         glass-btn 

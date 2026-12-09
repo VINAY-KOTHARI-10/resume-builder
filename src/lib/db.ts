@@ -127,7 +127,11 @@ let initPromise: Promise<void> | null = null;
 
 function ensureInitialized(): Promise<void> {
   if (!initPromise) {
-    initPromise = runMigrations();
+    initPromise = runMigrations().catch((err) => {
+      // Don't cache a failed init: retry on the next call.
+      initPromise = null;
+      throw err;
+    });
   }
   return initPromise;
 }

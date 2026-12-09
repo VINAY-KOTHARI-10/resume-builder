@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { FaUser } from 'react-icons/fa';
 import { useSession, signOut } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
+import { SITE_NAME, SITE_INITIALS } from '@resume-builder/config/site';
 
 export const Navbar = () => {
   const { data: session, status } = useSession();
@@ -44,17 +45,17 @@ export const Navbar = () => {
 
   return (
     <nav className="glass-strong sticky top-0 z-40 border-b border-white/60">
-      <div className="flex items-center justify-between gap-4 px-4 py-3">
+      <div className="flex items-center justify-between gap-4 px-3 py-3 sm:px-4">
         <button
           type="button"
           onClick={() => router.push('/')}
           className="flex items-center gap-3 text-left"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600 text-lg font-bold text-white">
-            RB
+            {SITE_INITIALS}
           </span>
           <span className="text-xl font-semibold text-gray-900">
-            Resume Builder
+            {SITE_NAME}
           </span>
         </button>
         <div className="flex items-center gap-1 sm:gap-3">
@@ -132,6 +133,22 @@ export const Navbar = () => {
             </button>
           )}
         </div>
+      </div>
+      <div className="flex gap-2 overflow-x-auto px-3 pb-2 md:hidden">
+        {[
+          ['/templates', 'Templates'],
+          ['/analyzer', 'Analyzer'],
+          ['/pricing', 'Pricing'],
+          ['/dashboard', 'Dashboard'],
+        ].map(([href, label]) => (
+          <Link
+            key={href}
+            href={href}
+            className="glass-btn-ghost whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium"
+          >
+            {label}
+          </Link>
+        ))}
       </div>
       {showUserMenu ? (
         <div

@@ -7,6 +7,8 @@ export class GroqTimeoutError extends Error {
   }
 }
 
+export const GROQ_MODEL = 'openai/gpt-oss-20b';
+
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 export const getNewChatCompletionWithGroq = async (data: string) => {
@@ -21,9 +23,10 @@ export const getNewChatCompletionWithGroq = async (data: string) => {
         content: `string is : ${data}`,
       },
     ],
-    model: 'llama-3.1-8b-instant',
+    model: GROQ_MODEL,
+    reasoning_effort: 'low',
     temperature: 0.3,
-    max_completion_tokens: 2048,
+    max_completion_tokens: 6000,
     top_p: 1,
     stream: false,
     response_format: { type: 'json_object' },
@@ -62,9 +65,10 @@ Return JSON only: {"suggestions":["","",""]}`;
         content: userPrompt,
       },
     ],
-    model: 'llama-3.1-8b-instant',
+    model: GROQ_MODEL,
+    reasoning_effort: 'low',
     temperature: 0.7,
-    max_completion_tokens: 512,
+    max_completion_tokens: 1500,
     top_p: 1,
     stream: false,
     response_format: { type: 'json_object' },
